@@ -1,13 +1,105 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Website</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KGB — Home</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello, GitHub Pages!</h1>
-    <p>This is my first website.</p>
+    <header class="site-header">
+        <div class="site-inner">
+            <div class="site-branding">
+                <img class="logo" src="Assets/KGB Logos/Emblema_del_KGB (1).png" alt="KGB" onerror="this.style.display='none'">
+                <div>
+                    <div class="site-label">COMMITTEE FOR STATE SECURITY</div>
+                    <div class="site-subtitle">SWORD AND SHIELD OF THE MORALISTIC SOCIALIST PARTY</div>
+                </div>
+            </div>
+            <div class="site-actions">
+                <div class="top-links">
+                    <a class="small-link" href="login.html">LOGIN</a>
+                    <a class="small-link" href="tips.html">SUBMIT ANONYMOUS TIP</a>
+                    <a class="small-link hidden" id="backend-link" href="backend.html">BACKEND</a>
+                </div>
+                <div class="search-wrap"><input placeholder="SEARCH" id="site-search"><button id="search-btn" type="button">Search</button></div>
+            </div>
+        </div>
+    </header>
 
+    <section id="search-results" class="panel hidden">
+        <div class="panel-heading">Search Results</div>
+        <div class="panel-compact" id="search-results-content">Enter a query and click Search to look through this portal.</div>
+    </section>
+
+    <main class="page-shell">
+        <section class="page-grid">
+            <aside class="side-nav">
+                <div class="panel panel-dark">
+                    <div class="panel-heading">About KGB</div>
+                    <nav class="nav-list">
+                        <a href="https://en.wikipedia.org/wiki/KGB" target="_blank" rel="noopener">About KGB</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Offices of KGB</a>
+                        <a href="#">News & Information</a>
+                        <a href="#">Library</a>
+                        <a href="#">Contact KGB</a>
+                    </nav>
+                </div>
+                <div class="panel panel-compact">
+                    <div class="panel-heading">Mission</div>
+                    <p>To serve as the chief foreign intelligence, counterintelligence, and domestic security agency of the Soviet Union.</p>
+                </div>
+            </aside>
+
+            <section class="main-col">
+                <div class="hero-panel">
+                    <img class="hero-image" src="Assets/KGB Banners/Moscow-Kremlin-2.jpg" alt="Kremlin banner">
+                    <div class="hero-overlay">
+                        <div class="hero-title">WE ARE THE STEADFAST WATCH OF THE STATE</div>
+                        <div class="hero-copy">Safeguarding our nation with discipline, vigilance, and unwavering loyalty.</div>
+                    </div>
+                </div>
+
+                <div class="content-row">
+                    <div class="panel panel-feature">
+                        <div class="panel-heading">Featured Story</div>
+                        <p><strong>KGB Celebrates the Strength of the Soviet Union</strong> — This year, the KGB marks a renewed commitment to defending the people through intelligence, counterintelligence, and internal security operations.</p>
+                        <a href="#">Read more &gt;</a>
+                    </div>
+                    <div class="panel panel-feature">
+                        <div class="panel-heading">What's New</div>
+                        <ul class="update-list">
+                            <li><strong>October 3:</strong> New liaison directive issued for allied security services.</li>
+                            <li><strong>September 24:</strong> Updated operational guidance for internal surveillance.</li>
+                            <li><strong>September 18:</strong> Training exercises begin across the Western and Southern districts.</li>
+                        </ul>
+                        <a href="#">View all recent updates &gt;</a>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side-right">
+                <div class="panel panel-dark">
+                    <div class="panel-heading">Quick Links</div>
+                    <nav class="quick-links">
+                            <a href="https://tass.com/">World Affairs</a>
+                        <a href="https://en.wikipedia.org/wiki/List_of_chairmen_of_the_KGB">Leaders</a>
+                        <a href="#">Today's KGB</a>
+                        <a href="https://tass.com/">News & Information</a>
+                        <a href="#">Contact KGB</a>
+                    </nav>
+                </div>
+                <div class="panel panel-compact">
+                    <div class="panel-heading">Active Measures</div>
+                    <p>Active measures (<em>aktivnyye meropriyatiya</em>) are covert political influence and subversion operations used to shape foreign policies and weaken adversaries. Key tactics include disinformation, media manipulation, and front groups. The term originated during the Cold War within the Soviet KGB.</p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

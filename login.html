@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Login</title></head>
+<body>
+  <h1>KGB — Login (Discord)</h1>
+  <p>Sign in with your Discord account.</p>
+  <button id="discord-login-btn" class="xp-btn" onclick="startDiscordOAuth('https://generalerwin.github.io/kgb.github.io/dashboard.html')">Login with Discord</button>
+  <div id="login-msg" style="color:#900;margin-top:8px"></div>
+
+  <!-- Keep Supabase client includes (supabase.js initializes client) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

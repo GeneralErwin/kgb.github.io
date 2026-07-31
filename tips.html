@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>KGB Tip Submission</title>
+</head>
+
+<body>
+
+<h1>Anonymous Information Submission</h1>
+
+<textarea id="tip" 
+placeholder="Enter information here...">
+</textarea>
+
+<br>
+
+<button onclick="submitTip()">
+Transmit Report
+</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+async function submitTip(){
+
+    if (window.supabaseReady) await window.supabaseReady;
+
+    let message =
+    document.getElementById("tip").value;
+
+
+    // attempt insert with preferred fields; retry without 'anonymous' if column missing
+    try {
+        if (window.supabaseReady) await window.supabaseReady.catch(()=>{});
+        if (typeof supabaseClient === 'undefined' || !supabaseClient) throw new Error('Supabase not configured');
+        // include `message` to satisfy DB NOT NULL constraints (some DBs use `message` column)
+        let payload = { details: message, message: message, at: new Date().toISOString() };
+        // first try including anonymous where possible
+        try {
+            payload.anonymous = true;
+            const { data, error } = await supabaseClient.from('tips').insert([payload]).select();
+            if (error) throw error;
+            alert('Report received');
+            return;
+        } catch (e) {
+            // if anonymous column missing, retry without it
+            const msg = (e && e.message) ? e.message : String(e);
+            if (/anonymous/i.test(msg)) {
+                try {
+                    delete payload.anonymous;
+                    // ensure message field present
+                    payload.message = payload.message || payload.details || payload.subject || '';
+                    const { data, error } = await supabaseClient.from('tips').insert([payload]).select();
+                    if (error) throw error;
+                    alert('Report received');
+                    return;
+                } catch (e2) {
+                    console.error(e2);
+                        alert('Transmission failed: ' + (e2.message || e2));
+                    return;
+                }
+            }
+                console.error(e);
+                const em = (e && e.message) ? e.message : String(e);
+                if (/row-level security|RLS|violates row-level security/i.test(em)) {
+                    alert('Submission blocked by database Row-Level Security. To allow anonymous tips, enable an INSERT policy for the `tips` table in Supabase SQL editor.');
+                } else {
+                    alert('Transmission failed: ' + em);
+                }
+            return;
+        }
+    } catch (outer) {
+        console.error(outer);
+        alert('Transmission failed');
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

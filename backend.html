@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KGB — Backend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-inner">
+            <div class="site-branding">
+                <img class="logo" src="Assets/KGB Logos/Emblema_del_KGB (1).png" alt="KGB" onerror="this.style.display='none'">
+                <div>
+                    <div class="site-label">COMMITTEE FOR STATE SECURITY</div>
+                    <div class="site-subtitle">SWORD AND SHIELD OF THE MORALISTIC SOCIALIST PARTY</div>
+                </div>
+            </div>
+            <div class="site-actions">
+                <div class="top-links">
+                    <a class="small-link" href="index.html">HOME</a>
+                    <a class="small-link" href="login.html">LOGOUT</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="panel panel-compact">
+            <div class="panel-heading">Backend Access</div>
+            <div id="backend-content" class="panel-body">
+                <p>Backend integration has been removed from the client for security. Configure a server-side API to manage tips and authentication instead of storing credentials or data in the browser.</p>
+                <p>Recommended API endpoints (examples):</p>
+                <ul>
+                    <li><code>POST /api/auth/login</code> — returns <code>{ token, username, role }</code></li>
+                    <li><code>POST /api/tips</code> — accepts tip submissions (Authorization: Bearer &lt;token&gt; optional for anonymous submissions)</li>
+                    <li><code>GET /api/tips</code> — returns tips for authorized agents (Authorization required)</li>
+                    <li><code>DELETE /api/tips/:id</code> — admin-only delete</li>
+                </ul>
+                <p>To continue, set <code>CLOUD_AUTH_ENDPOINT</code> and <code>CLOUD_TIPS_ENDPOINT</code> in <code>script.js</code> to point to your secure backend. Ask me to generate a sample Firebase or Supabase implementation.</p>
+            </div>
+        </section>
+    <main>
+        <h1>Agent Backend</h1>
+        <div id="admin-diag" style="font-size:12px;color:#900;margin-bottom:8px"></div>
+
+        <section id="admin-controls" style="display:none">
+            <h2>Tips</h2>
+            <div id="tips-list">Loading tips...</div>
+
+            <h2>Users</h2>
+            <div id="users-list">Loading users...</div>
+        </section>
+
+        <div id="not-authorized" style="color:#900">You must be signed in as an agent or admin to view this page.</div>
+    </main>
+    <script>
+    (async function(){
+        await (window.supabaseReady || Promise.resolve());
+        const diag = document.getElementById('admin-diag');
+        diag.textContent = 'SupabaseReady: ' + !!window.supabaseClient;
+        const auth = window.supabaseClient?.auth;
+        let role = null;
+        let username = null;
+        let supUser = null;
+        if (auth) {
+            supUser = (await auth.getSession()).data.session?.user || null;
+        }
+        if (supUser) {
+            // check profile by auth uid
+            const { data: profile } = await window.supabaseClient.from('profiles').select('role').eq('id', supUser.id).single().catch(()=>({data:null}));
+            role = profile?.role || null;
+            username = supUser.email || supUser.id;
+        } else {
+            // Fallback: sessionStorage-based login (from username/password table)
+            const storedUser = sessionStorage.getItem('kgb_user');
+            const storedRole = sessionStorage.getItem('kgb_role');
+            if (storedUser && storedRole && ['agent','admin'].includes(storedRole)) {
+                username = storedUser; role = storedRole;
+            }
+        }
+        if (!role || !['agent','admin'].includes(role)) return;
+        document.getElementById('not-authorized').style.display = 'none';
+        document.getElementById('admin-controls').style.display = 'block';
+
+        async function loadTips(){
+            const r = await window.supabaseClient.from('tips').select('*').order('at',{ascending:false});
+            const el = document.getElementById('tips-list');
+            if (r.error) { el.textContent = 'Error loading tips: '+r.error.message; return; }
+            el.innerHTML = '';
+            r.data.forEach(t => {
+                const d = document.createElement('div');
+                d.style.borderTop='1px solid #ccc';
+                d.style.padding='6px';
+                d.innerHTML = '<b>' + (t.name||'Anonymous') + '</b> <i>'+ (t.at||'') +'</i><div>'+ (t.message||t.details||'') +'</div>';
+                const del = document.createElement('button'); del.textContent='Delete'; del.onclick = async ()=>{
+                    if (!confirm('Delete this tip?')) return;
+                    const rr = await window.supabaseClient.from('tips').delete().eq('id', t.id);
+                    if (rr.error) alert('Delete failed: '+rr.error.message); else loadTips();
+                };
+                d.appendChild(del);
+                el.appendChild(d);
+            });
+        }
+
+        async function loadUsers(){
+            // list profiles joined to auth.users via admin-only view
+            const r = await window.supabaseClient.from('profiles').select('*');
+            const el = document.getElementById('users-list');
+            if (r.error) { el.textContent = 'Error loading users: '+r.error.message; return; }
+            el.innerHTML = '';
+            r.data.forEach(u=>{
+                const d = document.createElement('div');
+                d.style.borderTop='1px solid #ccc';
+                d.style.padding='6px';
+                d.innerHTML = '<b>'+ (u.id || '') +'</b> <i>'+ (u.role||'') +'</i>';
+                const makeAgent = document.createElement('button'); makeAgent.textContent='Make Agent';
+                makeAgent.onclick = async ()=>{
+                    const rr = await window.supabaseClient.from('profiles').update({role:'agent'}).eq('id', u.id);
+                    if (rr.error) alert('Update failed: '+rr.error.message); else loadUsers();
+                };
+                const makeAdmin = document.createElement('button'); makeAdmin.textContent='Make Admin';
+                makeAdmin.onclick = async ()=>{
+                    const rr = await window.supabaseClient.from('profiles').update({role:'admin'}).eq('id', u.id);
+                    if (rr.error) alert('Update failed: '+rr.error.message); else loadUsers();
+                };
+                d.appendChild(makeAgent); d.appendChild(makeAdmin);
+                el.appendChild(d);
+            });
+        }
+
+        loadTips(); loadUsers();
+    })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

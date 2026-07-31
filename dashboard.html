@@ -1,0 +1,20 @@
+<h1>
+Welcome, Agent
+</h1>
+
+<p id="user"></p>
+
+<script>
+
+let username =
+localStorage.getItem("username");
+
+let level =
+localStorage.getItem("access_level");
+
+
+document.getElementById("user").innerHTML =
+username + " | " + level;
+
+
+</script>
