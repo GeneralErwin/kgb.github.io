@@ -4,6 +4,11 @@ const searchIndex=[
 {title:"Historical overview",href:"history.html",text:"Origins, Soviet institutions, Cold War context, dissolution and legacy."},
 {title:"Chronology: 1954–1991",href:"timeline.html",text:"A timeline of major institutional and political turning points."},
 {title:"Reading room",href:"library.html",text:"Independent research, digital archives, reference works and documents."},
+{title:"Chairmen of the KGB",href:"leadership.html",text:"Leadership directory, tenures, portraits and biographies."},
+{title:"Documented people",href:"people.html",text:"Publicly documented officers, agents, defectors and witnesses."},
+{title:"Cases and operations",href:"cases.html",text:"Historical case studies, Cold War crises and intelligence controversies."},
+{title:"Repression and crimes",href:"repression.html",text:"Censorship, surveillance, political repression and institutional abuses."},
+{title:"Research source catalogue",href:"sources.html",text:"Archives, declassified records, scholarly research and image credits."},
 {title:"Visitor information",href:"login.html",text:"About this independent historical and fictional project."}
 ];
 function addText(parent,tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;parent.appendChild(node);return node;}
