@@ -283,10 +283,10 @@ window.ARCHIVE_DATA = {
       "source": "https://www.loc.gov/exhibits/archives/intn.html"
     },
     {
-      "name": "Operation INFEKTION claims",
-      "meta": "1980s · Disinformation history",
-      "bio": "The AIDS disinformation story is widely associated with Soviet active-measures history. Researchers should distinguish the documented campaign from disputed details and avoid treating every contemporary allegation as proven.",
-      "source": "https://www.wilsoncenter.org/"
+      "name": "Operation Denver: AIDS disinformation campaign",
+      "meta": "1980s · Active-measures history",
+      "bio": "Declassified Bulgarian and East German records show that the KGB promoted a false claim that HIV/AIDS originated in US biological-weapons research. The Wilson Center study clarifies an often-repeated naming error: “Denver” was the Stasi codename; “Operation INFEKTION” is not established by the cited archival record.",
+      "source": "https://www.wilsoncenter.org/blog-post/operation-denver-kgb-and-stasi-disinformation-regarding-aids"
     },
     {
       "name": "Soviet war in Afghanistan",
@@ -357,8 +357,8 @@ window.ARCHIVE_DATA = {
     {
       "name": "Operation RYAN",
       "meta": "1981 onward · Intelligence assessment",
-      "bio": "A late Cold War intelligence initiative reflected Soviet leadership fears about the possibility of a Western nuclear first strike. Historical analysis focuses on perceptions, institutional incentives and escalation risks.",
-      "source": "https://www.wilsoncenter.org/"
+      "bio": "A major late-Cold-War intelligence initiative launched in 1981 to detect what Soviet leaders feared might be preparations for a Western nuclear first strike. Declassified KGB reports show how threat perceptions and collection demands contributed to the 1983 war scare. Historians emphasize that many indicators were poor predictors and could reinforce false alarms.",
+      "source": "https://nsarchive.gwu.edu/briefing-book/aa83/2018-11-05/soviet-side-1983-war-scare"
     },
     {
       "name": "The Portland spy case",
@@ -675,6 +675,30 @@ window.ARCHIVE_DATA = {
       "meta": "Official oversight report",
       "bio": "Independent government oversight document hosted by the National Security Archive.",
       "source": "https://nsarchive.gwu.edu/sites/default/files/documents/qwnm8f-2rij3/doc-06-usdoj-oig-special-report-unclassified.pdf"
+    },
+    {
+      "name": "Wilson Center — Operation Denver",
+      "meta": "Declassified documents and scholarly analysis",
+      "bio": "Douglas Selvage and Christopher Nehring examine KGB and Stasi records, correct common errors about the campaign’s codename, and publish key archival documents.",
+      "source": "https://www.wilsoncenter.org/blog-post/operation-denver-kgb-and-stasi-disinformation-regarding-aids"
+    },
+    {
+      "name": "National Security Archive — Soviet Side of the 1983 War Scare",
+      "meta": "Declassified KGB documents",
+      "bio": "Publishes Andropov and Chebrikov reports and documents the Soviet intelligence perspective on the 1983 war scare.",
+      "source": "https://nsarchive.gwu.edu/briefing-book/aa83/2018-11-05/soviet-side-1983-war-scare"
+    },
+    {
+      "name": "CIA Center for the Study of Intelligence — A Cold War Conundrum",
+      "meta": "Official historical study",
+      "bio": "Benjamin B. Fischer’s study examines Operation RYaN and the 1983 Soviet war scare.",
+      "source": "https://www.cia.gov/resources/csi/books-monographs/a-cold-war-conundrum"
+    },
+    {
+      "name": "Cambridge Core — Disinformation squared",
+      "meta": "Peer-reviewed scholarly article",
+      "bio": "A study of the HIV-from-Fort-Detrick myth using East German, Bulgarian and US records.",
+      "source": "https://www.cambridge.org/core/journals/politics-and-the-life-sciences/article/disinformation-squared-was-the-hivfromfortdetrick-myth-a-stasi-success/8CFEA2F6B8FA780208DFAC39DC57A03E"
     }
   ]
 };

@@ -11,6 +11,8 @@ const searchIndex=[
 {title:"Research source catalogue",href:"sources.html",text:"Archives, declassified records, scholarly research and image credits."},
 {title:"Visitor information",href:"login.html",text:"About this independent historical and fictional project."}
 ];
+const archiveTargets={chairmen:"leadership.html",people:"people.html",cases:"cases.html",abuses:"repression.html",sources:"sources.html"};
+if(window.ARCHIVE_DATA){Object.entries(archiveTargets).forEach(([key,href])=>(window.ARCHIVE_DATA[key]||[]).forEach(item=>searchIndex.push({title:item.name,href,text:[item.years,item.role,item.meta,item.bio].filter(Boolean).join(" ")})));}
 function addText(parent,tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;parent.appendChild(node);return node;}
 function renderSearch(query){
  const panel=document.getElementById("search-results"),list=document.getElementById("search-results-list"),summary=document.getElementById("search-summary");
