@@ -1,15 +1,38 @@
-# kgb.github.io
-Website for the Committee for State Security (KGB)
+# State Security Archive
 
-This repo is a static demo site styled after Windows XP with a home page, login, and an anonymous tip submission form. Tips are saved locally by default. To enable cloud-backed tips, set up a simple form endpoint (Formspree, Netlify function, or Firebase) and set the `CLOUD_TIPS_ENDPOINT` constant in `script.js`.
+An independent historical and fictional presentation inspired by the Soviet Committee for State Security (KGB), styled as a Windows XP-era institutional portal.
 
-Quick setup for Formspree (no server required):
-1. Go to https://formspree.io and create a new form. Copy the POST endpoint URL (e.g. `https://formspree.io/f/xxxx`).
-2. Edit `script.js` and set `CLOUD_TIPS_ENDPOINT = 'https://formspree.io/f/xxxx'`.
-3. Commit and push to GitHub Pages. Submissions will POST to the Formspree endpoint.
+**Live site:** https://generalerwin.github.io/kgb.github.io/
 
-If you prefer Firebase/Functions or a server, point `CLOUD_TIPS_ENDPOINT` to your HTTPS endpoint that accepts a JSON POST of `{subject, details, at, anonymous}`.
+## What is included
 
-Notes:
-- The site includes optional XP assets under `Assets/` (cursor, click sound). If present, the site will attempt to use them.
-- This is a demo static site — do not use for real sensitive reporting without a secure backend and proper legal/operational controls.
+- Responsive Windows XP-inspired interface using the original repository artwork.
+- Historical overview and introductory chronology.
+- Curated external reading room with research and reference collections.
+- Client-side archive search (press Ctrl+K or Cmd+K to focus the search field).
+- Timeline and reading-room category filters.
+- Accessible navigation, mobile menu, reduced-motion support, and custom 404 page.
+
+## Run locally
+
+This is a static website. No package installation, build step, database, or server is required.
+
+Open index.html in a browser, or serve the repository root with any static file server.
+
+## Project boundaries
+
+This is an independent historical and fictional presentation, not an official government website or active organization. It does not authenticate users, accept reports, collect personal information, or provide an administrative backend. Former login, dashboard, backend, and submission URLs remain as informational retirement pages for compatibility.
+
+## Structure
+
+- index.html — homepage
+- history.html — historical overview
+- timeline.html — selected chronology
+- library.html — external research resources
+- style.css — shared visual system
+- script.js — search, filters, navigation, and clock
+- Assets/ — original repository artwork and Windows XP assets
+
+## Credits
+
+The original repository artwork is retained. External research links point to independent reference and archival institutions. Windows XP is a visual inspiration; this project is not affiliated with Microsoft.
